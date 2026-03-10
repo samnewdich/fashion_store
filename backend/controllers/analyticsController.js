@@ -1,0 +1,24 @@
+const analyticsService = require('../services/analyticsService');
+const catchAsync = require('../utils/catchAsync');
+
+exports.getDashboard = catchAsync(async (req, res) => {
+  const stats = await analyticsService.getDashboardStats();
+  res.json(stats);
+});
+
+exports.getSales = catchAsync(async (req, res) => {
+  const defaultStart = new Date(new Date().setDate(new Date().getDate() - 30));
+  const defaultEnd = new Date();
+  const startDate = req.query.startDate ? new Date(req.query.startDate) : defaultStart;
+  const endDate = req.query.endDate ? new Date(req.query.endDate) : defaultEnd;
+  const sales = await analyticsService.getSalesData(startDate, endDate);
+  res.json(sales);
+});
+
+exports.getProductAnalytics = catchAsync(async (req, res) => {
+  res.json([]);
+});
+
+exports.getUserAnalytics = catchAsync(async (req, res) => {
+  res.json([]);
+});
